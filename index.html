@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juniper — music, gigs, ceilidhs and merchandise.">
+  <title>Juniper</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="/shop/basket.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="nav-link merch-link" href="/shop/">MERCH</a>
+    <a class="brand" href="#top" aria-label="Juniper home">
+      <img src="/assets/juniper_logo.webp" alt="Juniper">
+    </a>
+    <nav class="header-actions" aria-label="Main navigation">
+      <a class="cart-link" href="/shop/#basket" aria-label="Shopping basket">CART (<span id="cart-count">0</span>)</a>
+      <a class="outline-button" href="/shop/">ORDER NOW</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
+    </nav>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <a href="/shop/">Merch</a><a href="#tour">Tour dates</a><a href="#watch">Watch</a><a href="#ceilidh">Ceilidh</a><a href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-label="Juniper band">
+    <div class="ticker" aria-label="Halfway Home">
+      <div class="ticker-track"><span>HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; </span><span aria-hidden="true">HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; </span></div>
+    </div>
+
+      <img src="/assets/juniper_header.webp" alt="Juniper band photograph">
+    </section>
+
+    <section class="manifesto">
+      <p>“We spend a lot of time on the road, away from friends, family, and the places<br class="desktop-only">
+      we know. Each night we find new friends, new memories, and make a new home.</p>
+      <p>No matter how far you've travelled or how long you've been away —<br>
+      <strong>you're always halfway home.</strong>”</p>
+    </section>
+
+    <section class="album-section section-dark">
+      <div class="album-copy">
+        <h1>HALFWAY HOME</h1>
+        <h2>AVAILABLE NOW ON CD AND DIGITAL DOWNLOAD</h2>
+        <p>Fresh from the vibrant Birmingham music scene, <strong>Juniper</strong> have teamed up with award-winning percussionist and producer <strong>Cormac Byrne</strong> to develop and release their second album <strong>‘Halfway Home’</strong>.</p>
+        <p>The range of expertise of the band’s members shines through, manifesting as a fusion of orchestral, funk, Americana, house, and rock, paired with the band’s established Celtic-influenced self-penned offerings.</p>
+        <a class="outline-button" href="/shop/">BUY NOW</a>
+        <blockquote>“Majestic folk for our modern age… <em>One of the most exciting new folk releases</em>”<br><strong>Nathaniel Handy – Songlines</strong></blockquote>
+        <div class="embed-placeholder" style="min-height:0; display:grid; gap:18px; justify-items:center; background:transparent; border:0;">
+          <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/1M8haBjnlGPCaGRpGPwmhB?utm_source=generator&theme=0&si=dd754170eb0d4b27" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="album-bandcamp"><iframe style="border: 0; width: 525px; max-width: 100%; height: 645px;" src="https://bandcamp.com/EmbeddedPlayer/album=2837209286/size=large/bgcol=333333/linkcol=e99708/tracklist=false/transparent=true/" seamless><a href="https://juniperfolk.bandcamp.com/album/halfway-home">Halfway Home by Juniper</a></iframe></div>
+    </section>
+
+    <section class="tour-section" id="tour">
+      <h2 class="display-heading">TOUR DATES</h2>
+      <div class="tour-code-slot">
+        <div id="band-gigs">
+  <p id="gig-loading">Loading gigs...</p>
+  <div class="gig-table-wrap">
+    <table>
+      <thead><tr><th>DATE</th><th>VENUE</th><th>LOCATION</th><th>TICKETS</th></tr></thead>
+      <tbody id="gig-list"></tbody>
+    </table>
+  </div>
+  <p id="gig-empty" style="display:none;">No upcoming gigs announced. Check back soon!</p>
+</div>
+<style>
+#band-gigs { width:100%; max-width:100%; box-sizing:border-box; background:#000; color:#fff; font-family:Arial,sans-serif; }
+#band-gigs .gig-table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+#band-gigs table { width:100%; border-collapse:collapse; table-layout:auto; background:#000; }
+#band-gigs th { color:#aaa; text-align:left; padding:15px 12px; border-bottom:1px solid #555; font-size:12px; font-weight:bold; letter-spacing:1px; white-space:nowrap; }
+#band-gigs td { color:#fff; padding:20px 12px; border-bottom:1px solid #333; font-size:15px; vertical-align:middle; }
+#band-gigs .gig-ticket { display:inline-block; padding:10px 16px; border:1px solid #fff; color:#fff; background:transparent; text-decoration:none; font-size:11px; font-weight:bold; letter-spacing:1px; white-space:nowrap; transition:all 0.2s ease; }
+#band-gigs .gig-ticket:hover { background:#fff; color:#000; }
+#band-gigs #gig-loading,#band-gigs #gig-empty { text-align:center; color:#aaa; padding:20px; font-size:14px; }
+@media(max-width:768px) {
+  #band-gigs th { font-size:11px; padding:13px 8px; }
+  #band-gigs td { font-size:13px; padding:16px 8px; }
+  #band-gigs .gig-ticket { padding:9px 11px; }
+}
+@media(max-width:540px) {
+  #band-gigs th { font-size:9px; letter-spacing:.5px; padding:12px 5px; }
+  #band-gigs td { font-size:11px; padding:14px 5px; }
+  #band-gigs .gig-ticket { font-size:9px; padding:7px 8px; letter-spacing:0; }
+}
+</style>
+<script>
+(function() {
+  const API_URL = "https://script.google.com/macros/s/AKfycbzDbmXOcsu1e8UUMPpQW9lKEMWpbF2CtaVOc1O07grDokynD-_lCJNN4cXGojJexCO4HQ/exec";
+  const list = document.getElementById("gig-list");
+  const loading = document.getElementById("gig-loading");
+  const empty = document.getElementById("gig-empty");
+  function todayString() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
+  }
+  function formatGigDate(dateString) {
+    const date = new Date(dateString + "T12:00:00");
+    return date.toLocaleDateString("en-GB", {
+      weekday:"short", day:"2-digit", month:"short", year:"2-digit"
+    }).replace(",", "");
+  }
+  function renderBandGigs(data) {
+    loading.style.display = "none";
+    if (!data || data.error || !Array.isArray(data.gigs)) {
+      loading.textContent = "Unable to load gig dates.";
+      loading.style.display = "block";
+      return;
+    }
+    const today = todayString();
+    const upcoming = data.gigs.filter(gig => gig.date && gig.date >= today)
+      .sort((a,b) => a.date.localeCompare(b.date));
+    list.innerHTML = "";
+    if (upcoming.length === 0) { empty.style.display = "block"; return; }
+    empty.style.display = "none";
+    upcoming.forEach(gig => {
+      const row = document.createElement("tr");
+      const dateCell = document.createElement("td");
+      dateCell.textContent = formatGigDate(gig.date);
+      row.appendChild(dateCell);
+      const venueCell = document.createElement("td");
+      venueCell.textContent = gig.venue || "";
+      row.appendChild(venueCell);
+      const locationCell = document.createElement("td");
+      locationCell.textContent = gig.location || "";
+      row.appendChild(locationCell);
+      const ticketCell = document.createElement("td");
+      if (gig.ticket) {
+        try {
+          const url = new URL(gig.ticket);
+          if (url.protocol === "https:" || url.protocol === "http:") {
+            const button = document.createElement("a");
+            button.href = url.href;
+            button.textContent = "TICKETS";
+            button.className = "gig-ticket";
+            button.target = "_blank";
+            button.rel = "noopener noreferrer";
+            ticketCell.appendChild(button);
+          } else { ticketCell.textContent = "Coming soon"; }
+        } catch (e) { ticketCell.textContent = "Coming soon"; }
+      } else { ticketCell.textContent = "Coming soon"; }
+      row.appendChild(ticketCell);
+      list.appendChild(row);
+    });
+  }
+  window.renderBandGigs = renderBandGigs;
+  const script = document.createElement("script");
+  script.src = API_URL + "?callback=" + encodeURIComponent("window.renderBandGigs") + "&_=" + Date.now();
+  script.onerror = function() { loading.textContent = "Unable to connect to gig listings."; };
+  document.head.appendChild(script);
+})();
+</script>
+      </div>
+    </section>
+
+    <section class="merch-section" id="merch">
+      <div class="section-heading-row">
+        <h2 class="display-heading">MERCH</h2>
+        <a class="outline-button" href="/shop/">SHOP ALL</a>
+      </div>
+      <div class="product-grid">
+        <article class="product-card"><div class="product-placeholder">PRODUCT IMAGE</div><h3>HALFWAY HOME – PHYSICAL CD</h3><p>£12.00</p></article>
+        <article class="product-card"><div class="product-placeholder">PRODUCT IMAGE</div><h3>TEA TOWEL</h3><p>£15.00</p></article>
+        <article class="product-card"><div class="product-placeholder">PRODUCT IMAGE</div><h3>FRAMEWORK – PHYSICAL CD</h3><p>£12.00</p></article>
+        <article class="product-card"><div class="product-placeholder">PRODUCT IMAGE</div><h3>DUCK STICKER</h3><p>£1.00</p></article>
+      </div>
+      <p class="section-note">Merchandise images and product details to be added later.</p>
+    </section>
+
+    <section class="watch-section section-dark" id="watch">
+      <h2 class="display-heading">WATCH</h2>
+      <div class="video-grid">
+        <div class="video-placeholder"><iframe src="https://www.youtube-nocookie.com/embed/-cVYDFiSVN4" title="Juniper video" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video-placeholder"><iframe src="https://www.youtube-nocookie.com/embed/EzQvNcbO2FY" title="Juniper video" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+    </section>
+
+    <section class="ceilidh-section" id="ceilidh">
+      <h2 class="display-heading">CEILIDH</h2>
+      <div class="ceilidh-copy">
+        <p>With many years of experience playing for festivals, weddings, birthdays, and other celebrations, a Juniper ceilidh is the perfect addition to your event.</p>
+        <p>You can customise the size of the band to suit your budget and even hire our PA system for the whole evening to dance to all your favourite songs!</p>
+        <div class="video-placeholder ceilidh-video"><iframe src="https://www.youtube-nocookie.com/embed/RaH1lGOBVdM" title="Juniper ceilidh video" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+        <p>Ceilidhs are a perfect addition to any event, and with Juniper you will be dancing the night (or day) away!</p>
+        <p>No matter how much or little experience you have with ceilidhs, our incredible callers and musicians will get you moving.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div><h2 class="display-heading">KEEP IN TOUCH</h2><p>Join our mailing list to keep up with Juniper.</p></div>
+      <form class="signup-form">
+        <label>Name (required)</label>
+        <div class="name-fields"><input type="text" placeholder="First Name" aria-label="First name" name="first_name" autocomplete="given-name" required><input type="text" placeholder="Last Name" aria-label="Last name" name="last_name" autocomplete="family-name" required></div>
+        <label for="email">Email (required)</label>
+        <input id="email" name="email" type="email" placeholder="Email address" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="Your message"></textarea>
+        <label class="mailing-consent"><input type="checkbox" name="mailing_list" value="yes"> Sign up to our mailing list</label>
+        <button class="outline-button" type="submit">SEND</button>
+        <p class="form-note" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top">Juniper</a>
+    <div class="footer-links"><a class="outline-button" href="#tour">Gigs</a><a class="outline-button" href="#ceilidh">Ceilidh</a></div>
+    <div class="social-links"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a></div>
+  </footer>
+</body>
+</html>

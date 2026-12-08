@@ -1,9 +1,4 @@
-{  "r2_buckets": [
-    {
-      "binding": "DOWNLOADS",
-      "bucket_name": "juniper-downloads"
-    }
-  ],
+{
   "name": "juniper-website",
   "main": "worker.js",
   "compatibility_date": "2026-12-03",
@@ -13,7 +8,7 @@
     "run_worker_first": [
       "/admin",
       "/admin/*",
-      "/api/products"
+      "/api/*"
     ]
   },
   "d1_databases": [
@@ -21,6 +16,12 @@
       "binding": "DB",
       "database_name": "juniper-shop",
       "database_id": "d1ceea41-8cc9-4632-84d0-445e7206a94f"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "DOWNLOADS",
+      "bucket_name": "juniper-downloads"
     }
   ]
 }

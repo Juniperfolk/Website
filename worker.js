@@ -108,12 +108,13 @@ async function subscribeMail(env,b){
  const membership=await mailingRequest(env,path+'/segments');
  if(!membership.r.ok||!Array.isArray(membership.d.data))throw Error('Unable to check mailing list membership');
  const already=membership.d.data.some(x=>x.id===segment);
- const previous=String(contact.d.properties?.location??'').trim();
- const locations=previous.split(';').map(x=>x.trim()).filter(Boolean);
+ const stored=contact.d.properties?.location;
+ const previous=typeof stored==='string'?stored:typeof stored?.value==='string'?stored.value:'';
+ if(stored!=null&&typeof stored!=='string'&&typeof stored?.value!=='string')throw Error('Unable to read existing mailing list location');
+ const locations=previous.split(';').map(x=>x.trim()).filter(x=>x&&x!=='[object Object]');
  const patch={};
- if(location&&!locations.some(x=>x.toLowerCase()===location.toLowerCase())){
-  patch.properties={location:[...locations,location].join('; ')};
- }
+ if(location&&!locations.some(x=>x.toLowerCase()===location.toLowerCase()))locations.push(location);
+ if(locations.join('; ')!==previous)patch.properties={location:locations.join('; ')};
  if(wasUnsubscribed)patch.unsubscribed=false;
  if(Object.keys(patch).length){
   const update=await mailingRequest(env,path,'PATCH',patch);

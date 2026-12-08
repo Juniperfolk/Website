@@ -222,5 +222,5 @@ form.addEventListener('reset',()=>queueMicrotask(updateLabel));
 window.addEventListener('pageshow',updateLabel);
 updateLabel();
 document.getElementById('mailing-signup').addEventListener('submit',async function(e){e.preventDefault();e.stopImmediatePropagation();const f=this,d=new FormData(f),note=f.querySelector('.form-note'),button=f.querySelector('button');button.disabled=true;note.textContent='Submitting…';try{const r=await fetch('/api/mailing-list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:d.get('email'),first_name:d.get('first_name'),last_name:d.get('last_name'),location:d.get('location'),message:d.get('message'),copy:d.get('copy')==='yes',website:d.get('website'),consent:d.get('mailing_list')==='yes'})});const result=await r.json();if(!r.ok)throw Error(result.error);f.reset();note.textContent=result.message||'Thank you for joining our mailing list.'}catch(e){note.textContent=e.message||'Please try again.'}finally{button.disabled=false}},true);
-})();</script></body>
+})();</script><script src="analytics.js" defer></script></body>
 </html>

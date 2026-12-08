@@ -1,18 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop | Juniper</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../shop/shop.css"><script src="../script.js" defer></script><script src="../shop/basket.js" defer></script><style>.mailing-consent{display:flex!important;align-items:center;gap:10px;cursor:pointer}.mailing-consent input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;padding:0;border:1px solid #fff;border-radius:3px;background:#111;display:grid;place-content:center}.mailing-consent input:checked:after{content:"✓";color:#111;font-size:18px}.mailing-consent input:checked{background:#fff}.mailing-consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}</style></head><body>  <header class="site-header">
-    <div aria-hidden="true"></div>
-    <a class="brand" href="../" aria-label="Juniper home">
-      <img src="../assets/juniper_logo.jpg" alt="Juniper">
-    </a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop | Juniper</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../shop/shop.css"><script src="../script.js" defer></script><script src="../shop/basket.js" defer></script><style>.mailing-consent{display:flex!important;align-items:center;gap:10px;cursor:pointer}.mailing-consent input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;padding:0;border:1px solid #fff;border-radius:3px;background:#111;display:grid;place-content:center}.mailing-consent input:checked:after{content:"✓";color:#111;font-size:18px}.mailing-consent input:checked{background:#fff}.mailing-consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><link rel="stylesheet" href="../navigation.css"></head><body>  <header class="site-header juniper-navigation">
+    <a class="brand" href="../" aria-label="Juniper home"><img src="../assets/juniper_logo.jpg" alt="Juniper"></a>
     <nav class="header-actions" aria-label="Main navigation">
-      <a class="cart-link" href="../shop/#basket" aria-label="Shopping basket">CART (<span id="cart-count">0</span>)</a>
+      <a class="outline-button" href="../#tour">GIGS</a>
+      <a class="outline-button" href="../#watch">WATCH</a>
+      <a class="outline-button" href="../#contact">CONTACT</a>
       <a class="outline-button" href="../shop/">MERCH</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
+      <a class="outline-button cart-link" href="../shop/#basket" aria-label="Shopping basket">CART (<span id="cart-count">0</span>)</a>
     </nav>
   </header>
-
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
-    <a href="../shop/">Merch</a><a href="../#tour">Tour dates</a><a href="../#watch">Watch</a><a href="../#ceilidh">Ceilidh</a><a href="../#contact">Contact</a>
-  </nav>
 
 <main class="shop-main"><a href="../">← BACK TO HOME</a><h1 class="display-heading">SHOP</h1><p>Music and merchandise from Juniper.</p><div class="product-grid" id="shop-products"></div><section id="basket" class="shop-basket"><h2 class="display-heading">YOUR BASKET</h2><div id="basket-items"></div><p id="basket-total"></p><p>Delivery charges will be calculated at checkout.</p><button class="outline-button" disabled>CHECKOUT — COMING SOON</button><p class="section-note">Preview only. Payments are not enabled.</p></section><p id="shop-status" role="status" aria-live="polite"></p>    <section class="contact-section" id="contact">
       <div><h2 class="display-heading">KEEP IN TOUCH</h2><p>Join our mailing list.</p></div>

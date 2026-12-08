@@ -8,39 +8,32 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script src="./shop/basket.js" defer></script>
-<style>.mailing-consent{display:flex!important;align-items:center;gap:10px;cursor:pointer}.mailing-consent input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;padding:0;border:1px solid #fff;border-radius:3px;background:#111;display:grid;place-content:center}.mailing-consent input:checked:after{content:"✓";color:#111;font-size:18px}.mailing-consent input:checked{background:#fff}.mailing-consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}</style></head>
-<body>
-  <header class="site-header">
-    <div aria-hidden="true"></div>
-    <a class="brand" href="#top" aria-label="Juniper home">
-      <img src="./assets/juniper_logo.jpg" alt="Juniper">
-    </a>
+<style>.mailing-consent{display:flex!important;align-items:center;gap:10px;cursor:pointer}.mailing-consent input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;padding:0;border:1px solid #fff;border-radius:3px;background:#111;display:grid;place-content:center}.mailing-consent input:checked:after{content:"✓";color:#111;font-size:18px}.mailing-consent input:checked{background:#fff}.mailing-consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><link rel="stylesheet" href="./navigation.css"></head>
+<body id="top">
+  <header class="site-header juniper-navigation">
+    <a class="brand" href="#top" aria-label="Juniper home"><img src="./assets/juniper_logo.jpg" alt="Juniper"></a>
     <nav class="header-actions" aria-label="Main navigation">
-      <a class="cart-link" href="./shop/#basket" aria-label="Shopping basket">CART (<span id="cart-count">0</span>)</a>
+      <a class="outline-button" href="#tour">GIGS</a>
+      <a class="outline-button" href="#watch">WATCH</a>
+      <a class="outline-button" href="#contact">CONTACT</a>
       <a class="outline-button" href="./shop/">MERCH</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
+      <a class="outline-button cart-link" href="./shop/#basket" aria-label="Shopping basket">CART (<span id="cart-count">0</span>)</a>
     </nav>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
-    <a href="./shop/">Merch</a><a href="#tour">Tour dates</a><a href="#watch">Watch</a><a href="#ceilidh">Ceilidh</a><a href="#contact">Contact</a>
-  </nav>
-
-  <main id="top">
-    <section class="hero" aria-label="Juniper band">
-    <div class="ticker" aria-label="Halfway Home">
+  <main>
+    <section class="hero home-hero" aria-label="Juniper band">
+<img src="./assets/juniper_header.jpg" alt="Juniper band photograph">
+<div class="ticker-zone"><div class="ticker" aria-label="Halfway Home">
       <div class="ticker-track"><span>HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; </span><span aria-hidden="true">HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; HALFWAY HOME&nbsp; </span></div>
-    </div>
-
-      <img src="./assets/juniper_header.jpg" alt="Juniper band photograph">
-    </section>
-
-    <section class="manifesto">
+    </div></div>
+<div class="manifesto">
       <p>“We spend a lot of time on the road, away from friends, family, and the places<br class="desktop-only">
       we know. Each night we find new friends, new memories, and make a new home.</p>
       <p>No matter how far you've travelled or how long you've been away —<br>
       <strong>you're always halfway home.</strong>”</p>
-    </section>
+    </div>
+</section>
 
     <section class="album-section section-dark">
       <div class="album-copy">

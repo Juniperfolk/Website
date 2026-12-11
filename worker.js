@@ -1,9 +1,9 @@
 async function verifyTurnstile(env,url,b,action){
- if(!env.TURNSTILE_SECRET_KEY)throw Error('Verification temporarily unavailable. Please try again later.');
+ if(!env.TURNSTILE_SECRET_KEY){console.error('Turnstile: missing runtime secret');throw Error('Verification temporarily unavailable. Please try again later.');}
  const token=b['cf-turnstile-response'];
  if(typeof token!=='string'||!token||token.length>2048)throw Error('Please complete the security check.');
- let result;try{const r=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:token}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();result=await r.json();}catch{throw Error('Verification temporarily unavailable. Please try again.');}
- if(!result.success||result.hostname!==url.hostname||result.action!==action)throw Error('Security check failed. Please try again.');
+ let result;const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);try{const r=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:token}),signal:controller.signal});if(!r.ok){console.error('Turnstile HTTP status',r.status);throw Error('HTTP failure');}result=await r.json();}catch(e){console.error('Turnstile verification request failed',e.name);throw Error('Verification temporarily unavailable. Please try again.');}finally{clearTimeout(timer);}
+ if(!result.success||result.hostname!==url.hostname||result.action!==action){console.warn('Turnstile rejected',{codes:result['error-codes'],hostnameMatches:result.hostname===url.hostname,actionMatches:result.action===action});throw Error('Security check failed. Please try again.');}
 }
 const issuer='https://calm-scene-e257.cloudflareaccess.com';
 const audience='35cd7f725fc2ce44f91d2ef3ed647cd80aef888639ec8cf64fdcca6fd70ea9f6';

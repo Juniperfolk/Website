@@ -9,7 +9,13 @@
   <script src="script.js" defer></script>
   <script src="./shop/basket.js" defer></script>
 <style>.mailing-consent{display:flex!important;align-items:center;gap:10px;cursor:pointer}.mailing-consent input[type=checkbox]{appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;padding:0;border:1px solid #fff;border-radius:3px;background:#111;display:grid;place-content:center}.mailing-consent input:checked:after{content:"✓";color:#111;font-size:18px}.mailing-consent input:checked{background:#fff}.mailing-consent input:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><link rel="stylesheet" href="./navigation.css"><style>.album-copy blockquote{line-height:1.5}.album-copy blockquote strong{display:inline;margin-top:0}</style>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script></head>
+<script>
+function juniperForm(){return document.querySelector('.cf-turnstile').closest('form');}
+function juniperVerified(){juniperForm().querySelector('button[type=submit]').disabled=false;}
+function juniperExpired(){juniperForm().querySelector('button[type=submit]').disabled=true;}
+function juniperError(code){juniperExpired();console.warn('Turnstile widget error',code);juniperForm().querySelector('.form-note, #status').textContent='Security check could not load. Please refresh and try again.';}
+function juniperReset(){juniperExpired();try{window.turnstile.reset();}catch(e){console.warn('Turnstile reset failed',e.name);}}
+</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script></head>
 <body id="top">
   <header class="site-header juniper-navigation">
     <a class="brand" href="#top" aria-label="Juniper home"><img src="./assets/juniper_logo.jpg" alt="Juniper"></a>
@@ -196,7 +202,7 @@
         <div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
         <label class="mailing-consent"><input type="checkbox" name="mailing_list" value="yes"> Sign up to our mailing list</label>
         <label class="mailing-consent"><input type="checkbox" name="copy" value="yes"> Send me a copy of my message</label>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGqkiBSXTWWhrXpQ" data-action="mailing" data-theme="dark" data-appearance="interaction-only" data-refresh-expired="auto"></div><button class="outline-button" type="submit">SEND</button>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGqkiBSXTWWhrXpQ" data-action="mailing" data-theme="dark" data-appearance="always" data-callback="juniperVerified" data-expired-callback="juniperExpired" data-error-callback="juniperError" data-timeout-callback="juniperExpired" data-refresh-expired="auto"></div><button class="outline-button" type="submit" disabled>SEND</button>
         <p class="form-note" aria-live="polite"></p>
       </form>
     </section>
@@ -217,6 +223,6 @@ consent.addEventListener('change',updateLabel);
 form.addEventListener('reset',()=>queueMicrotask(updateLabel));
 window.addEventListener('pageshow',updateLabel);
 updateLabel();
-document.getElementById('mailing-signup').addEventListener('submit',async function(e){e.preventDefault();e.stopImmediatePropagation();const f=this,d=new FormData(f),note=f.querySelector('.form-note'),button=f.querySelector('button');button.disabled=true;note.textContent='Submitting…';try{const r=await fetch('/api/mailing-list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({'cf-turnstile-response':d.get('cf-turnstile-response'),email:d.get('email'),first_name:d.get('first_name'),last_name:d.get('last_name'),location:d.get('location'),message:d.get('message'),copy:d.get('copy')==='yes',website:d.get('website'),consent:d.get('mailing_list')==='yes'})});const result=await r.json();if(!r.ok)throw Error(result.error);f.reset();note.textContent=result.message||'Thank you for joining our mailing list.'}catch(e){note.textContent=e.message||'Please try again.'}finally{if(window.turnstile)window.turnstile.reset(f.querySelector('.cf-turnstile'));button.disabled=false}},true);
+document.getElementById('mailing-signup').addEventListener('submit',async function(e){e.preventDefault();e.stopImmediatePropagation();const f=this,d=new FormData(f),note=f.querySelector('.form-note'),button=f.querySelector('button');button.disabled=true;note.textContent='Submitting…';try{const r=await fetch('/api/mailing-list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({'cf-turnstile-response':d.get('cf-turnstile-response'),email:d.get('email'),first_name:d.get('first_name'),last_name:d.get('last_name'),location:d.get('location'),message:d.get('message'),copy:d.get('copy')==='yes',website:d.get('website'),consent:d.get('mailing_list')==='yes'})});const result=await r.json();if(!r.ok)throw Error(result.error);f.reset();note.textContent=result.message||'Thank you for joining our mailing list.'}catch(e){note.textContent=e.message||'Please try again.'}finally{juniperReset()}},true);
 })();</script><script src="analytics.js" defer></script></body>
 </html>

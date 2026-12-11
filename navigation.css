@@ -16,3 +16,6 @@ html{scroll-padding-top:calc(var(--juniper-header-height) + 14px)}
 .site-footer .social-links svg{width:24px;height:24px;flex:none}
 @media(max-width:800px){:root{--juniper-header-height:118px}.site-header.juniper-navigation{flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:5px 4% 8px}.juniper-navigation .brand{height:58px;width:190px;flex:0 0 58px}.juniper-navigation .header-actions{justify-content:space-between;gap:5px}.juniper-navigation .header-actions>.outline-button{flex:1;padding:8px 4px;font-size:10px;min-height:34px}.home-hero .manifesto{padding:30px 6% 20px}.hero.home-hero{min-height:clamp(450px,85vw,650px)}}
 @media(max-width:380px){.juniper-navigation .header-actions>.outline-button{font-size:9px;padding:7px 2px}.site-footer .footer-brand img{width:125px!important}.site-footer .social-links>a{width:38px!important;height:38px!important}}
+
+.hero.home-hero{justify-content:flex-end}
+.site-footer .social-links{margin:0 auto;justify-content:center}

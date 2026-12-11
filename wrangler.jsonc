@@ -1,4 +1,7 @@
 {
+"observability": {
+  "enabled": true
+},
   "name": "juniper-website",
   "main": "worker.js",
   "compatibility_date": "2026-12-03",
